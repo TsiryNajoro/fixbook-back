@@ -1,4 +1,0 @@
-# Accepted risk: MongoDB driver SRV validation (CVE-2026-126837).
-# Not exploitable here: no mongodb+srv:// connection string is used (checked in code and GitOps repo).
-# Fix requires mongoose 9 (breaking change): migration planned. Review before 2027-03-01.
-CVE-2026-126837 exp:2027-03-01
