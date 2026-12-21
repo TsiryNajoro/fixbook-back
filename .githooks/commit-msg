@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+msg_file="$1"
+first_line=$(head -n1 "$msg_file")
+
+# Laisse passer les merges et reverts générés par git
+case "$first_line" in Merge\ *|Revert\ *) exit 0;; esac
+
+pattern='^(feat|fix|docs|chore|refactor|test|ci|build|perf|style|revert)(\([a-z0-9._-]+\))?!?: .+'
+if ! [[ "$first_line" =~ $pattern ]]; then
+  echo "Commit refusé : format attendu 'type(scope): message' (feat, fix, docs, chore, refactor, test, ci, build, perf, style, revert)."
+  exit 1
+fi
+if [ "${#first_line}" -gt 72 ]; then
+  echo "Commit refusé : première ligne trop longue (${#first_line} > 72 caractères)."
+  exit 1
+fi
