@@ -12,7 +12,13 @@ async function requireAuth(req, res, next) {
     if (!token) return res.status(401).json({ error: 'Missing auth token' });
 
     const payload = jwt.verify(token, process.env.JWT_SECRET);
-    const user = await User.findById(payload.sub);
+    let user;
+    try {
+      user = await User.findById(payload.sub);
+    } catch (dbErr) {
+      console.error(dbErr);
+      return res.status(503).json({ error: 'Service temporarily unavailable' });
+    }
     if (!user) return res.status(401).json({ error: 'User not found' });
 
     req.user = user;
